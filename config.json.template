@@ -19,6 +19,22 @@
         "type": "ws",
         "path": "/vless"
       }
+    },
+    {
+      "type": "vless",
+      "tag": "vless-ur",
+      "listen": "0.0.0.0",
+      "listen_port": __PORT__,
+      "users": [
+        {
+          "uuid": "9d5de020-9339-4d15-b464-48796af1f230",
+          "flow": ""
+        }
+      ],
+      "transport": {
+        "type": "ws",
+        "path": "/ur-japan"
+      }
     }
   ],
   "outbounds": [
@@ -27,8 +43,25 @@
       "tag": "direct"
     },
     {
+      "type": "http",
+      "tag": "ur-japan",
+      "server": "by-us-fmt-5-edge-3.bringyour.com",
+      "server_port": 7166,
+      "username": "__UR_TOKEN__",
+      "password": ""
+    },
+    {
       "type": "block",
       "tag": "block"
     }
-  ]
+  ],
+  "route": {
+    "rules": [
+      {
+        "inbound": "vless-ur",
+        "outbound": "ur-japan"
+      }
+    ],
+    "final": "direct"
+  }
 }
