@@ -13,27 +13,15 @@
         {
           "uuid": "9d5de020-9339-4d15-b464-48796af1f230",
           "flow": ""
-        }
-      ],
-      "transport": {
-        "type": "ws",
-        "path": "/vless"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "vless-ur",
-      "listen": "0.0.0.0",
-      "listen_port": __PORT__,
-      "users": [
+        },
         {
-          "uuid": "9d5de020-9339-4d15-b464-48796af1f230",
+          "uuid": "90587c4c-adff-4e0b-8be3-32d3081b80f7",
           "flow": ""
         }
       ],
       "transport": {
         "type": "ws",
-        "path": "/ur-japan"
+        "path": "/vless"
       }
     }
   ],
@@ -58,7 +46,7 @@
   "route": {
     "rules": [
       {
-        "inbound": "vless-ur",
+        "auth_user": "90587c4c-adff-4e0b-8be3-32d3081b80f7",
         "outbound": "ur-japan"
       }
     ],
